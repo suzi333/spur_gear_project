@@ -1,0 +1,39 @@
+Bending and Contact Stress analysis of Spur gair pair :
+
+Geometry Calculation Manual results :
+1)Pitch diameter: d = m·N 
+    d1 = 84 mm (diameter of pinion) , d2 = 292 mm (diameter of gear)
+2)Center distance: C = (d₁ + d₂)/2
+    C = 188 mm
+3)Addendum a = m, dedendum b = 1.25m
+    a = 4mm  , b = 5mm
+4)base circle diameter d_b = d·cos φ
+    d1b = 78.9mm  , d2b = 274.39 mm
+5)Outside Diameter d_o = d + 2m
+    d1o = 92 mm  , d2o = 300 mm 
+6)Root Diameter d_r = d - 2.5m
+    d1r = 74 mm   , d2r = 282mm
+7)Pitch line velocity: V = pi·d1·n1 / 60
+    V = 6.33m/s
+8)Contact Ratio : C.R =  √(r_o1² − r_b1²) + √(r_o2² − r_b2²) − C*sin phi] / (pi*m*cos phi)
+    C.R = 1.6913
+
+
+Load Calculation Manual results :
+1)Torque on pinion: T = P / ω
+    T = 49.735N.m
+2)Tangential load: W_t = T / r1 = 2T / d1
+    W_t = 1184.16N
+3)Radial load: W_r = W_t * tan phi
+    W_r = 431.001N
+
+Design Inputs and why i took them:
+
+1)Power - 7.5kW , 1440 rpm  as it is the standered rated power and 1440 rpm is what motor runs in 50hz in India
+2)Np = 21 as it prevents undercutting and gear ratio as 3.5 to be more economical and for goodresults
+3)phi = 20  , generally pressure angle is assumed 20 degrees in standered books 
+4)m = 4mm , if i had taken lower then it may result in higher bending stress , insuffucient strength bending on loading , if 5-6 then it may have been more heavy 
+and more capacity then necessary
+5)Face width = 10m = 40mm , as 8m < F < 12 m to be in the middle ground and for easy calculations 
+6)Material : ALSI 4140 Q & T for both gears , because of its High tensile Strength , Good Toughness , Good Hardenebility
+7)Hardness : 300HB (Brinnel Hardness )
