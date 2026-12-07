@@ -1,7 +1,6 @@
 import math
 
 def gear_geometry(m, Np, Ng, phi):
-    # m in m, phi in degrees. Returns lengths in m.
     d1 = Np * m                              # pinion pitch diameter
     d2 = Ng * m                              # gear pitch diameter
     phi_rad = math.radians(phi)
@@ -37,7 +36,6 @@ def gear_geometry(m, Np, Ng, phi):
             "c_ratio": c_ratio}
 
 def gear_loads(P, n1, d1, phi):
-    # P in W, n1 in rpm, d1 in m (pinion pitch diameter), phi in degrees
     tanp = math.tan(math.radians(phi))
     w = (2 * math.pi * n1) / 60              # angular speed, rad/s
     T = P / w                                # torque on pinion, N.m
@@ -47,19 +45,15 @@ def gear_loads(P, n1, d1, phi):
     return {"T": T, "V": V, "W_t": W_t, "W_r": W_r}
 
 if __name__ == "__main__":
-    # ---- Inputs (SI) ----
     m = 0.004                                # module, m
     Np, Ng = 21, 73                          # teeth
     phi = 20                                 # pressure angle, deg
     P = 7500                                 # power, W
     n1 = 1440                                # pinion speed, rpm
     F = 0.040                                # face width, m (used from Day 2)
-
-    # ---- Calculations ----
-    geo = gear_geometry(m, Np, Ng, phi)
+    geo = gear_geometry(m, Np, Ng, phi)        #calculationa
     loads = gear_loads(P, n1, geo["d1"], phi)
 
-    # ---- Output ----
     print("GEOMETRY")
     for key in ["d1", "d2", "C", "d1_b", "d2_b", "d1_o", "d2_o", "d1_r", "d2_r"]:
         print(f"{key} = {geo[key] * 1000:.2f} mm")
