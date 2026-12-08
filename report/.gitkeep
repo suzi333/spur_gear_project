@@ -37,3 +37,57 @@ and more capacity then necessary
 5)Face width = 10m = 40mm , as 8m < F < 12 m to be in the middle ground and for easy calculations 
 6)Material : ALSI 4140 Q & T for both gears , because of its High tensile Strength , Good Toughness , Good Hardenebility
 7)Hardness : 300HB (Brinnel Hardness )
+
+Stress Calculation Manual results
+
+Cycles and dynamic factor
+
+1)Load cycles: N = n1 * 60 * hours
+    N = 8.64 × 10^8 cycles (10,000 hours at 1440 rpm)
+2)AGMA dynamic factor: B = 0.25(12 − Qv)^(2/3), A = 50 + 56(1 − B), Kv = ((A + √(200V)) / A)^B
+    B = 0.731, A = 65.1, Kv = 1.376 (Qv = 7, V = 6.33 m/s)
+
+Bending stress: 
+
+3) Lewis bending stress: sigm   sigma_l = Wt / (F * m * Y)
+    Y = 0.326 (for 21 teeth, 20degree full depth), sigma_l = 22.7 MPa
+4) Lewis with Barth velocity factor: sigma_l = Wt / (Kv_barth * F * m * Y), Kv_barth = 3.05 / (3.05 + V)
+    Kv_barth = 0.325, sigma_l = 69.8 MPa
+5) AGMA bending stress: sigma_b = Wt * Ko * Kv * Ks * Km * KB / (F *m * J)
+    Ko = 1.0, Ks = 1.0, Km = 1.3, KB = 1.0, J = 0.335
+    sigma_b = 39.5 MPa 
+
+Contact stress: 
+
+6) Radii of curvature at the pitch point: rho = (d * sin phi) / 2
+    rho_1 = 14.36 mm, rho_2 = 49.93 mm
+7) Hertz contact stress: sigma_H = sqrt([ (w/pi) * (1/rho_1 + 1/rho_2) / ((1−ν1^2)/E1 + (1−ν2^2)/E2) ]), with w = Wt / (F * cos phi)
+    E = 207 GPa, ν = 0.3, sigma_H = 319.8 MPa, contact half-width b = 0.063 mm
+8) Elastic coefficient: Cp = sqrt( E / (2*pi(1 − ν^2)) )
+    Cp = 190.3 MPa^(1/2)
+9) Pitting geometry factor: I = (cos phi · sin phi / 2) · (mG / (mG + 1)), mG = 73/21 = 3.476
+    I = 0.1248
+10) AGMA contact stress: sigma_c = Cp * sqrt[ Wt * Ko * Kv * Ks * Km *Cf / (d1 * F *I) ]
+    Cf = 1.0, σc = 427.6 MPa
+
+
+Strengths and factors of safety:
+
+11) Allowable stresses (AGMA grade 1, through-hardened steel, HB = 300): St = 0.533*HB + 88.3, Sc = 2.22*HB + 200
+    St = 248.2 MPa, Sc = 866.0 MPa
+12) Life factors at 8.64 × 10^8 cycles: YN = 0.94, ZN = 0.90
+    Other factors: KT = 1.0, KR = 1.0 (0.99 reliability), CH = 1.0
+13) Bending factor of safety: SF = (St * YN / (KT * KR)) / sigma_b
+    SF = 5.90
+14) Pitting factor of safety: SH = (Sc * ZN * CH / (KT * KR)) / sigma_c
+    SH = 1.82
+
+Design decisions and why I took them
+Quality number Qv = 7. This is a typical commercial grade for cut and finished gears. A ground gear would be a higher Qv with a smaller Kv, but that isn't realistic for a student design with a standard reducer.
+Design life of 10,000 hours. That's about 4 to 5 years of a single shift without much downtime, which is a normal industrial life for a general reducer. It gives 8.64 * 10^8 pinion cycles and sets the life factors.
+Overload factor Ko = 1.00. I'm treating this as a uniform load . by driving and driven machine table Uniform 1.0, light shock 1.25, moderate shock 1.5.
+Load distribution factor Km = 1.3 . This comes from my face width of 40 mm and the way the gears are mounted. the equatons come from Budynas, R. G. Shigley's Mechanical Engineering Design Textbook
+Material strength: AGMA grade 1 at 300 HB. Grade 1 is the conservative choice, so the strength values aren't too optimistic. Both gears use the same steel, so the hardness ratio factor is 1.0.
+Reliability 0.99, temperature below 120 degree C. Both give a factor of 1.0, so they don't change the result but I note them for completeness.
+Which safety factor definition I'm using. Contact stress scales with the square root of load and bending stress scales linearly. So I apply the 1.5 target directly to SF and SH as defined above and say so in the report.
+Lewis against AGMA bending. Plain Lewis ignores dynamic effects. Barth's correction multiplies the load by about 3, which is an old, very conservative approach. AGMA's Kv of 1.38 reflects a quality 7 gear. The three numbers differ because they make different assumptions, not because any of them is wrong
