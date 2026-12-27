@@ -149,3 +149,48 @@ Limitations and next steps:
 
 Stresses are not reported yet. The 0.5 mm flank elements are much larger than the Hertz contact width of about 0.126 mm. Next steps are local contact refinement,
 a mesh convergence study, comparison of FEA with hand calculations, and the module and face width study.
+
+FEA results and comparison with hand calculations:
+
+Model setup;
+The gear pair was analysed in ANSYS 2026 R1 Student (Static Structural) as a 2D plane strain model, with a material of E = 207,000 MPa and Poisson's ratio 0.3.
+A frictionless contact was defined between two pinion flanks and the two mating gear flanks. The gear bore was fixed. The pinion bore was held in X and Y, left free to rotate,
+and loaded with a moment of 1243 N·mm, which is the pinion torque per millimetre of face width.
+
+Load check:
+
+The reaction at the gear bore was checked against the hand calculation.
+
+Component (N/mm)	    Hand	    FEA
+X	                    10.78	    10.774
+Y	                    29.61	    29.595
+Total	                31.51	    31.496
+
+The difference in the total is below 0.1%, so the torque and supports are behaving as intended.
+
+Mesh convergence
+
+Run	Flank element size (mm)	    Nodes	    Max contact pressure (MPa)	    Change
+1	    0.30	                58,809	            58.10	
+2	    0.08	                69,368	            213.85	                +268%
+3	    0.04	                80,711	            238.48	                +11.5%
+4	    0.02	                107,021	            252.16	                +5.7%
+5	    0.015	                112,843	            254.57	                +0.96%
+
+The last two runs differ by less than 1%, so I took 254.57 MPa as the converged contact pressure.
+The first mesh was far too coarse to capture a contact patch this narrow (the Hertz half-width is about 0.063 mm). 
+In runs 1 to 4 the same element size was used on the flanks and the root fillets. In run 5 the fillets were set to
+0.1 mm to stay within the node limit of the student licence.
+
+Comparison with hand calculations
+Quantity (MPa)	    Hand	                                FEA	            Difference
+Contact pressure	319.8 (Hertz)	                        254.57	            -20.4%
+Pinion root stress	22.1 (AGMA without Kv and Km)	        18.18	            -17.7%
+
+The hand values are compared without the dynamic and load distribution factors, because a static 2D analysis does not include those effects.
+The root stress is the maximum principal stress on the tension side fillet of the pinion.
+
+Both FEA values are lower than the hand values. The main reason I expect is load sharing. The hand calculation puts the whole load on one pair of teeth,
+while the contact status in ANSYS shows two pairs touching. The second contact is very small and sits at a pinion tooth tip, and I did not measure how the load splits between the pairs. 
+The root stress is also affected by the load position and by the fillet shape, which differ from what the AGMA J factor assumes.
+
